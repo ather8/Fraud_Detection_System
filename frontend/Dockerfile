@@ -14,7 +14,7 @@ RUN npm run build
 
 FROM nginx:alpine
 COPY --from=build /app/dist /usr/share/nginx/html
-COPY templates/default.conf.template /etc/nginx/templates/default.conf.template
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 # The base nginx:alpine image auto-runs envsubst on files in /etc/nginx/templates/
 # at container start, substituting ${PORT} into /etc/nginx/conf.d/default.conf.
 # Railway injects PORT dynamically; default here covers local docker-compose.

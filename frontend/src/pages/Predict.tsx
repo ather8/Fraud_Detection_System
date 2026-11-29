@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { getErrorDetail } from "@/lib/errors";
 
 const V_FIELDS = Array.from({ length: 28 }, (_, i) => `V${i + 1}`);
 
@@ -58,8 +59,8 @@ export default function Predict() {
       };
       const response = await api.post<PredictionResult>("/api/predict", { features: payload });
       setResult(response.data);
-    } catch (err: any) {
-      toast.error(err.response?.data?.detail || "Prediction failed.");
+    } catch (err) {
+      toast.error(getErrorDetail(err, "Prediction failed."));
     } finally {
       setSubmitting(false);
     }

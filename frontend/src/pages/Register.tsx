@@ -5,6 +5,7 @@ import { z } from "zod";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { getErrorDetail } from "@/lib/errors";
 import { ShieldCheck } from "lucide-react";
 
 
@@ -33,9 +34,8 @@ export default function Register() {
       await api.post("/auth/register", data);
       toast.success("Account created — please log in.");
       navigate("/login");
-    } catch (err: any) {
-      const detail = err.response?.data?.detail || "Registration failed.";
-      toast.error(detail);
+    } catch (err) {
+      toast.error(getErrorDetail(err, "Registration failed."));
     } finally {
       setSubmitting(false);
     }

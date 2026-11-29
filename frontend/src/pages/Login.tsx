@@ -5,6 +5,7 @@ import { z } from "zod";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { getErrorDetail } from "@/lib/errors";
 import { setToken } from "@/lib/auth";
 import { ShieldCheck } from "lucide-react";
 
@@ -41,9 +42,8 @@ export default function Login() {
       setToken(response.data.access_token);
       toast.success("Logged in.");
       navigate("/dashboard");
-    } catch (err: any) {
-      const detail = err.response?.data?.detail || "Login failed.";
-      toast.error(detail);
+    } catch (err) {
+      toast.error(getErrorDetail(err, "Login failed."));
     } finally {
       setSubmitting(false);
     }
