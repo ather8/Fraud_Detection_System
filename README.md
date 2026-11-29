@@ -1,5 +1,7 @@
 # FraudWatch AI
 
+[![CI](https://github.com/ather8/Fraud_Detection_System/actions/workflows/ci.yml/badge.svg)](https://github.com/ather8/Fraud_Detection_System/actions/workflows/ci.yml)
+
 Real-time credit card fraud detection: a supervised XGBoost model (primary signal) paired with
 an Isolation Forest (secondary anomaly signal), served via ONNX Runtime behind a FastAPI backend,
 with a React dashboard for exploring predictions and watching a live scoring feed.

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlmodel import Field, SQLModel
 
@@ -16,4 +16,4 @@ class PredictionLog(SQLModel, table=True):
     fraud_probability: float  # supervised model's probability of the positive class
     anomaly_score: float  # isolation forest's secondary signal
 
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC), index=True)

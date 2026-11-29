@@ -53,7 +53,7 @@ class ModelService:
         try:
             ordered = [features[name] for name in self.feature_order]
         except KeyError as e:
-            raise ValueError(f"Missing required feature: {e}")
+            raise ValueError(f"Missing required feature: {e}") from e
 
         x = np.array(ordered, dtype=np.float32).reshape(1, -1)
 

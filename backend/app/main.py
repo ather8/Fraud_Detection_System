@@ -1,11 +1,11 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, predict, live
+from app.api import auth, live, predict
 from app.core.config import get_settings
 from app.core.db import init_db
-
-from contextlib import asynccontextmanager
 
 settings = get_settings()
 

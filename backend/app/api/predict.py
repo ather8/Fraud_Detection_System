@@ -20,7 +20,7 @@ def predict_fraud(
     try:
         result = run_prediction(session, request.features, user_id=current_user.id)
     except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e))
+        raise HTTPException(status_code=422, detail=str(e)) from e
     return result
 
 

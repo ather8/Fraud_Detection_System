@@ -23,7 +23,7 @@ def register(payload: UserRegister, session: Session = Depends(get_session)):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="An account with this email already exists.",
-        )
+        ) from None
     return user
 
 
@@ -41,6 +41,6 @@ def login(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password.",
             headers={"WWW-Authenticate": "Bearer"},
-        )
+        ) from None
     access_token = create_access_token(subject=user.email)
     return Token(access_token=access_token)
