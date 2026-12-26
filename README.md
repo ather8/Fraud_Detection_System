@@ -6,6 +6,8 @@ Real-time credit card fraud detection: a supervised XGBoost model (primary signa
 an Isolation Forest (secondary anomaly signal), served via ONNX Runtime behind a FastAPI backend,
 with a React dashboard for exploring predictions and watching a live scoring feed.
 
+**Live demo:** https://fraud-detection-system-t3tj.vercel.app/
+
 ## Why this exists
 
 An earlier version of this project used only an unsupervised Isolation Forest. This rebuild
