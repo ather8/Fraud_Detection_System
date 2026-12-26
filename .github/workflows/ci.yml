@@ -29,12 +29,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: backend/requirements.txt
+          cache-dependency-path: backend/requirements*.txt
 
       - name: Install dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends libpq-dev
-          pip install -r requirements.txt ruff
+          pip install -r requirements-test.txt ruff
 
       - name: Lint (ruff)
         run: ruff check .

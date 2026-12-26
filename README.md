@@ -54,7 +54,7 @@ Full metrics are served live at `GET /api/model-info` and shown on the app's Mod
 cd backend
 python -m venv venv
 venv\Scripts\Activate.ps1        # Windows
-pip install -r requirements.txt
+pip install -r requirements-test.txt
 # copy .env.example to .env and fill in JWT_SECRET_KEY, DATABASE_URL
 uvicorn app.main:app --reload
 ```

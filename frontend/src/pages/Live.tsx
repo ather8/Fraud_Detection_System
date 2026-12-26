@@ -23,11 +23,13 @@ export default function Live() {
   const wsRef = useRef<WebSocket | null>(null);
   const [page, setPage] = useState(0);
   const PAGE_SIZE = 10;
+  const [ended, setEnded] = useState(false);
 
   const connect = () => {
     const token = getToken();
     if (!token) return;
 
+    setEnded(false);
     const ws = new WebSocket(`${WS_BASE}/ws/live?token=${token}`);
 
     ws.onopen = () => setConnected(true);
@@ -35,7 +37,12 @@ export default function Live() {
       const data: LiveEvent = JSON.parse(event.data);
       setEvents((prev) => [data, ...prev]);
     };
-    ws.onclose = () => setConnected(false);
+    ws.onclose = () => {
+      // Ignore sockets the user already stopped or replaced
+      if (wsRef.current !== ws) return;
+      setConnected(false);
+      setEnded(true);
+    };
     ws.onerror = () => setConnected(false);
 
     wsRef.current = ws;
@@ -106,6 +113,12 @@ export default function Live() {
             {connected ? "Stop Stream" : "Start Stream"}
           </button>
         </div>
+
+        {ended && (
+          <p className="text-sm text-slate-400 mb-4">
+            Stream ended. Press Start Stream to run it again.
+          </p>
+        )}
 
         {events.length > 0 && (
           <div className="flex gap-4 mb-6 text-sm">

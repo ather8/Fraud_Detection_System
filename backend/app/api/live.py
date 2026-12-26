@@ -3,6 +3,7 @@ import asyncio
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from sqlmodel import Session
 
+from app.core.config import get_settings
 from app.core.db import engine
 from app.core.security import decode_access_token
 from app.ml.model_loader import model_service
@@ -21,7 +22,7 @@ async def live_feed(websocket: WebSocket, token: str):
         return
 
     try:
-        while True:
+        for _ in range(get_settings().live_max_events):
             features = model_service.random_transaction()
 
             with Session(engine) as session:
@@ -33,5 +34,7 @@ async def live_feed(websocket: WebSocket, token: str):
             })
 
             await asyncio.sleep(2)
+
+        await websocket.close()
     except WebSocketDisconnect:
         pass

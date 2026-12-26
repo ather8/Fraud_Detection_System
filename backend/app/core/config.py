@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -22,8 +23,11 @@ class Settings(BaseSettings):
     # --- CORS ---
     cors_allow_origins: list[str] = ["http://localhost:5173"]
 
+    # --- Live feed ---
+    live_max_events: int = 90  # about 3 minutes at one event every 2 seconds
+
     # --- ML ---
-    model_dir: str = "app/ml/artifacts"
+    model_dir: str = str(Path(__file__).resolve().parents[1] / "ml" / "artifacts")
     fraud_threshold: float = 0.970  # recall ~0.75, precision ~0.85 on held-out test
     feature_order: list[str] = [
         "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
